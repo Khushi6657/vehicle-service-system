@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}My Bills{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('user.user_dashboard') }}" class="back-btn">← Back to Dashboard</a>
+
+<h2>My Bills</h2>
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Bill ID</th>
+        <th>Vehicle</th>
+        <th>Service Type</th>
+        <th>Service Date</th>
+        <th>Total Cost</th>
+        <th>Payment Status</th>
+    </tr>
+    {% for bill in bills %}
+    <tr>
+        <td>{{ bill.id }}</td>
+        <td>{{ bill.booking.vehicle.vehicle_number }}</td>
+        <td>{{ bill.booking.service_type }}</td>
+        <td>{{ bill.booking.preferred_date }}</td>
+        <td>₹{{ bill.total_cost }}</td>
+        <td>{{ bill.payment_status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

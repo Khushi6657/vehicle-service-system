@@ -1,0 +1,42 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}User Complaints{% endblock %}
+
+{% block content %}
+<h2>User Complaints</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>User ID</th>
+        <th>Vehicle</th>
+        <th>Subject</th>
+        <th>Description</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+    {% for complaint in complaints %}
+    <tr>
+        <td>{{ complaint.id }}</td>
+        <td>{{ complaint.user_id }}</td>
+        <td>{{ complaint.vehicle_number }}</td>
+        <td>{{ complaint.subject }}</td>
+        <td>{{ complaint.description }}</td>
+        <td>{{ complaint.date }}</td>
+        <td>{{ complaint.status }}</td>
+        <td>
+            <form method="POST" action="{{ url_for('admin.update_complaint_status', complaint_id=complaint.id) }}" style="display: flex; gap: 10px; align-items: center; justify-content: center;">
+                <select name="status" style="padding: 5px 10px; border-radius: 5px;">
+                    <option value="Open" {% if complaint.status == 'Open' %}selected{% endif %}>Open</option>
+                    <option value="In Progress" {% if complaint.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                    <option value="Resolved" {% if complaint.status == 'Resolved' %}selected{% endif %}>Resolved</option>
+                </select>
+                <button type="submit" style="background-color: #28a745; border: none; color: white; padding: 6px 12px; border-radius: 5px; cursor: pointer; display: flex; align-items: center;">
+                    <i class="fas fa-pen" style="margin-right: 5px;"></i> Update
+                </button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

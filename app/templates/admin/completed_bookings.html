@@ -1,0 +1,31 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Completed Bookings{% endblock %}
+
+{% block content %}
+<h2>Generate Bill for Completed Bookings</h2>
+
+<table>
+    <tr>
+        <th>Booking ID</th>
+        <th>User</th>
+        <th>Vehicle</th>
+        <th>Service Type</th>
+        <th>Date</th>
+        <th>Action</th>
+    </tr>
+    {% for booking in bookings %}
+    <tr>
+        <td>{{ booking.id }}</td>
+        <td>{{ booking.user.name }}</td>
+        <td>{{ booking.vehicle.vehicle_number }}</td>
+        <td>{{ booking.service_type }}</td>
+        <td>{{ booking.preferred_date }}</td>
+        <td>
+            <a href="{{ url_for('admin.generate_bill', booking_id=booking.id) }}">
+                <button style="background-color: #007bff;">Generate Bill</button>
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

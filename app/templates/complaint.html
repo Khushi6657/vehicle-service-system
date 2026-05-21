@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Raise Complaint{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('user.user_dashboard') }}" class="back-btn">← Back to Dashboard</a>
+
+<h2>Raise a Complaint</h2>
+
+<!-- Flash Message for success -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="flash {{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<form method="POST">
+    <label for="vehicle_number">Vehicle Number:</label><br>
+    <input type="text" name="vehicle_number" required><br><br>
+
+    <label for="subject">Subject:</label><br>
+    <input type="text" name="subject" required><br><br>
+
+    <label for="description">Description:</label><br>
+    <textarea name="description" rows="4" required></textarea><br><br>
+
+    <button type="submit">Submit Complaint</button>
+</form>
+{% endblock %}

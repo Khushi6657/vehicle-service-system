@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Service History{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('user.user_dashboard') }}" class="back-btn">← Back to Dashboard</a>
+
+<h2>Your Service History</h2>
+
+{% if bookings %}
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Vehicle No</th>
+        <th>Service Type</th>
+        <th>Date</th>
+        <th>Status</th>
+    </tr>
+    {% for b in bookings %}
+    <tr>
+        <td>{{ b.vehicle.vehicle_number }}</td>
+        <td>{{ b.service_type }}</td>
+        <td>{{ b.preferred_date }}</td>
+        <td>{{ b.status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No service records found.</p>
+{% endif %}
+{% endblock %}

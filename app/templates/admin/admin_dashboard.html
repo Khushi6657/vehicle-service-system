@@ -1,0 +1,29 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<h2 style="text-align:center; margin-top: 20px;">Dashboard Overview</h2>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-top: 30px;">
+    <div style="background-color: #28a745; color: white; padding: 20px 30px; border-radius: 10px; text-align: center; width: 200px;">
+        <i class="fas fa-users fa-2x"></i>
+        <h3>{{ total_users }}</h3>
+        <p>Users</p>
+    </div>
+    <div style="background-color: #17a2b8; color: white; padding: 20px 30px; border-radius: 10px; text-align: center; width: 200px;">
+        <i class="fas fa-car fa-2x"></i>
+        <h3>{{ total_vehicles }}</h3>
+        <p>Vehicles</p>
+    </div>
+    <div style="background-color: #ffc107; color: white; padding: 20px 30px; border-radius: 10px; text-align: center; width: 200px;">
+        <i class="fas fa-tools fa-2x"></i>
+        <h3>{{ total_bookings }}</h3>
+        <p>Bookings</p>
+    </div>
+    <div style="background-color: #dc3545; color: white; padding: 20px 30px; border-radius: 10px; text-align: center; width: 200px;">
+        <i class="fas fa-comments fa-2x"></i>
+        <h3>{{ total_complaints }}</h3>
+        <p>Complaints</p>
+    </div>
+</div>
+{% endblock %}

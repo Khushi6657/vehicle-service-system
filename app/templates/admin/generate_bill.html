@@ -1,0 +1,25 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Generate Bill{% endblock %}
+
+{% block content %}
+<h2>Generate Bill</h2>
+
+<p><strong>Booking ID:</strong> {{ booking.id }}</p>
+<p><strong>User:</strong> {{ booking.user.name }}</p>
+<p><strong>Vehicle:</strong> {{ booking.vehicle.vehicle_number }}</p>
+<p><strong>Service Type:</strong> {{ booking.service_type }}</p>
+<p><strong>Date:</strong> {{ booking.preferred_date }}</p>
+
+<form method="POST">
+    <label>Total Cost:</label><br>
+    <input type="number" step="0.01" name="total_cost" required><br><br>
+
+    <label>Payment Status:</label><br>
+    <select name="payment_status" required>
+        <option value="Unpaid">Unpaid</option>
+        <option value="Paid">Paid</option>
+    </select><br><br>
+
+    <button type="submit" style="background-color: #28a745;">Save Bill</button>
+</form>
+{% endblock %}

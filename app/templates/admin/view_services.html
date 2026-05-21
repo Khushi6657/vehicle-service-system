@@ -1,0 +1,28 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Manage Services{% endblock %}
+
+{% block content %}
+<h2>Service Types</h2>
+<a href="{{ url_for('admin.add_service') }}">➕ Add Service</a>
+<table border="1" cellpadding="10">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Price (₹)</th>
+        <th>Actions</th>
+    </tr>
+    {% for service in services %}
+    <tr>
+        <td>{{ service.id }}</td>
+        <td>{{ service.name }}</td>
+        <td>{{ service.price }}</td>
+        <td>
+            <a href="{{ url_for('admin.edit_service', id=service.id) }}">✏️ Edit</a> |
+            <form action="{{ url_for('admin.delete_service', id=service.id) }}" method="POST" style="display:inline;">
+                <button type="submit" onclick="return confirm('Delete this service?')">🗑️ Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

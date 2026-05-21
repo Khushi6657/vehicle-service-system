@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Complaint History{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('user.user_dashboard') }}" class="back-btn">← Back to Dashboard</a>
+
+<h2>Your Complaints</h2>
+
+{% if complaints %}
+    <table border="1" cellpadding="8" cellspacing="0">
+        <tr>
+            <th>ID</th>
+            <th>Vehicle Number</th>
+            <th>Description</th>
+        </tr>
+        {% for c in complaints %}
+        <tr>
+            <td>{{ c.id }}</td>
+            <td>{{ c.vehicle_number }}</td>
+            <td>{{ c.description }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <p>No complaints submitted yet.</p>
+{% endif %}
+{% endblock %}

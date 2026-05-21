@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}User Dashboard{% endblock %}
+
+{% block content %}
+<!-- Logout button at top-right -->
+<div class="logout-container">
+    <a href="{{ url_for('auth.logout') }}" class="logout-btn">🚪 Logout</a>
+</div>
+
+<div class="dashboard">
+    <h2>Welcome, {{ user.name }} </h2>
+    <p>Select an option below:</p>
+
+    <div class="dashboard-grid">
+        <a href="{{ url_for('user.register_vehicle') }}" class="card green">🚗 Register Vehicle</a>
+        <a href="{{ url_for('user.book_service') }}" class="card blue">🛠️ Book Service</a>
+        <a href="{{ url_for('user.service_history') }}" class="card orange">📄 View Service History</a>
+        <a href="{{ url_for('user.complaint') }}" class="card red">📢 Raise Complaint</a>
+        <a href="{{ url_for('user.complaint_history') }}" class="card red">📢 View Complaints</a>
+        <a href="{{ url_for('user.view_user_bills') }}" class="card red">My Bills</a>
+
+    </div>
+</div>
+{% endblock %}

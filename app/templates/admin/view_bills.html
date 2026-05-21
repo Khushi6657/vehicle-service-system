@@ -1,0 +1,23 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}View Bills{% endblock %}
+
+{% block content %}
+<h2>All Bills</h2>
+
+<table>
+    <tr>
+        <th>Bill ID</th>
+        <th>Booking ID</th>
+        <th>Total Cost</th>
+        <th>Payment Status</th>
+    </tr>
+    {% for bill in bills %}
+    <tr>
+        <td>{{ bill.id }}</td>
+        <td>{{ bill.booking_id }}</td>
+        <td>₹{{ bill.total_cost }}</td>
+        <td>{{ bill.payment_status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}View Bookings{% endblock %}
+
+{% block content %}
+<h2>All Service Bookings</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>User Name</th>
+        <th>Vehicle</th>
+        <th>Service Type</th>
+        <th>Service Date</th>
+        <th>Status</th>
+    </tr>
+    {% for booking in bookings %}
+    <tr>
+        <td>{{ booking.id }}</td>
+        <td>{{ booking.user.name }}</td>
+        <td>{{ booking.vehicle.vehicle_number }}</td>
+        <td>{{ booking.service_type }}</td>
+        <td>{{ booking.preferred_date }}</td>
+        <td>
+            <form method="POST" action="{{ url_for('admin.update_booking_status', booking_id=booking.id) }}">
+                <select name="status" onchange="this.form.submit()">
+                    <option value="Pending" {% if booking.status == 'Pending' %}selected{% endif %}>Pending</option>
+                    <option value="In Progress" {% if booking.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                    <option value="Completed" {% if booking.status == 'Completed' %}selected{% endif %}>Completed</option>
+                    <option value="Cancelled" {% if booking.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                </select>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

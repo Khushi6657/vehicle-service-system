@@ -1,0 +1,28 @@
+<!-- templates/admin/base_admin.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Admin Panel{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>Admin Panel</h1>
+        <nav>
+            <a href="{{ url_for('admin.admin_dashboard') }}">Dashboard</a> |
+            <a href="{{ url_for('admin.view_users') }}">Users</a> |
+            <a href="{{ url_for('admin.view_services') }}">Manage Service Types</a> |
+            <a href="{{ url_for('admin.view_bookings') }}">Bookings</a> |
+            <a href="{{ url_for('admin.view_complaints') }}">Complaints</a> |
+            <a href="{{ url_for('admin.completed_bookings') }}">Generate Bills</a> |
+            <a href="{{ url_for('admin.admin_view_bills') }}">All Bills</a> |
+            <a href="{{ url_for('admin.admin_logout') }}">Logout</a>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
